@@ -1,131 +1,11 @@
 {
   "meta": {
     "sport": "Boxing",
-    "generated_at": "2026-11-28T16:38:44.962939+00:00",
+    "generated_at": "2026-11-29T16:44:17.314239+00:00",
     "model_version": "1.0.0",
     "season": "2026"
   },
   "bets": [
-    {
-      "game_date": "2026-11-28",
-      "game": "Agit Kabayel vs Nelson Hysa",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Agit Kabayel",
-      "confidence": 0.9328,
-      "edge": 0.0328,
-      "odds": -900,
-      "tier": "Strong",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-11-28",
-      "game": "Charlie Senior vs James Chereji",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "James Chereji",
-      "confidence": 0.5,
-      "edge": 0.4411,
-      "odds": 1600,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-11-28",
-      "game": "Daniel Baer vs Arman Khudoyan",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Daniel Baer",
-      "confidence": 0.5,
-      "edge": 0.17,
-      "odds": 203,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-11-28",
-      "game": "Serkay Comert vs Willi Knorpp",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Willi Knorpp",
-      "confidence": 0.5,
-      "edge": 0.3054,
-      "odds": 414,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-11-28",
-      "game": "Granit Shala vs Kolbeinn Kristinsson",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Kolbeinn Kristinsson",
-      "confidence": 0.5,
-      "edge": 0.2142,
-      "odds": 250,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-11-28",
-      "game": "Aloys Youmbi vs Artur Mann",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Artur Mann",
-      "confidence": 0.5,
-      "edge": 0.4091,
-      "odds": 1000,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-11-28",
-      "game": "Gleb Bakshi vs Serhat Parlak",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Serhat Parlak",
-      "confidence": 0.5,
-      "edge": 0.4215,
-      "odds": 1175,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-11-29",
-      "game": "David Jimenez vs Seigo Yuri Akui",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "David Jimenez",
-      "confidence": 0.9813,
-      "edge": 0.4935,
-      "odds": 105,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-11-29",
-      "game": "Riku Masuda vs Seiya Tsutsumi",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Seiya Tsutsumi",
-      "confidence": 0.5,
-      "edge": 0.0935,
-      "odds": 146,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-11-29",
-      "game": "Kenshiro Teraji vs Jassiel Amador",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Jassiel Amador",
-      "confidence": 0.8155,
-      "edge": 0.644,
-      "odds": 483,
-      "tier": "Elite",
-      "notes": ""
-    },
     {
       "game_date": "2026-12-04",
       "game": "Max McIntyre vs Francis Waitai",
@@ -199,6 +79,18 @@
       "notes": ""
     },
     {
+      "game_date": "2026-12-06",
+      "game": "Vergil Ortiz Jr vs Brian Mendoza",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Brian Mendoza",
+      "confidence": 0.877,
+      "edge": 0.7577,
+      "odds": 738,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
       "game_date": "2026-12-11",
       "game": "Deontay Wilder vs Martin Bakole",
       "game_time": "",
@@ -219,6 +111,18 @@
       "confidence": 0.8417,
       "edge": 0.1865,
       "odds": -190,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-13",
+      "game": "Erislandy Lara vs Tim Tszyu",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Erislandy Lara",
+      "confidence": 0.9856,
+      "edge": 0.4203,
+      "odds": -130,
       "tier": "Elite",
       "notes": ""
     }
