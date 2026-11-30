@@ -1,7 +1,7 @@
 {
   "meta": {
     "sport": "Boxing",
-    "generated_at": "2026-11-29T16:44:17.314239+00:00",
+    "generated_at": "2026-11-30T20:50:29.812217+00:00",
     "model_version": "1.0.0",
     "season": "2026"
   },
@@ -13,8 +13,8 @@
       "bet_type": "moneyline",
       "pick": "Francis Waitai",
       "confidence": 0.5,
-      "edge": 0.3529,
-      "odds": 580,
+      "edge": 0.3484,
+      "odds": 560,
       "tier": "Elite",
       "notes": ""
     },
@@ -25,8 +25,8 @@
       "bet_type": "moneyline",
       "pick": "Jack Massey",
       "confidence": 0.5324,
-      "edge": 0.0799,
-      "odds": 121,
+      "edge": 0.0716,
+      "odds": 117,
       "tier": "Elite",
       "notes": ""
     },
@@ -49,8 +49,20 @@
       "bet_type": "moneyline",
       "pick": "Conah Walker",
       "confidence": 0.5,
-      "edge": 0.1587,
-      "odds": 193,
+      "edge": 0.1403,
+      "odds": 178,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-05",
+      "game": "Tiah Mai Ayton vs Tori-Ellis Willetts",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Tori-Ellis Willetts",
+      "confidence": 0.5,
+      "edge": 0.4097,
+      "odds": 1008,
       "tier": "Elite",
       "notes": ""
     },
@@ -61,8 +73,8 @@
       "bet_type": "moneyline",
       "pick": "Roberto Valenzuela Jr",
       "confidence": 0.5,
-      "edge": 0.3,
-      "odds": 400,
+      "edge": 0.3284,
+      "odds": 483,
       "tier": "Elite",
       "notes": ""
     },
@@ -73,8 +85,8 @@
       "bet_type": "moneyline",
       "pick": "Omar Juarez",
       "confidence": 0.5793,
-      "edge": 0.418,
-      "odds": 520,
+      "edge": 0.423,
+      "odds": 540,
       "tier": "Elite",
       "notes": ""
     },
@@ -91,18 +103,6 @@
       "notes": ""
     },
     {
-      "game_date": "2026-12-11",
-      "game": "Deontay Wilder vs Martin Bakole",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Martin Bakole",
-      "confidence": 0.9748,
-      "edge": 0.2923,
-      "odds": -215,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
       "game_date": "2026-12-12",
       "game": "Tyson Fury vs Anthony Joshua",
       "game_time": "",
@@ -111,6 +111,18 @@
       "confidence": 0.8417,
       "edge": 0.1865,
       "odds": -190,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-12",
+      "game": "Deontay Wilder vs Martin Bakole",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Martin Bakole",
+      "confidence": 0.9748,
+      "edge": 0.2974,
+      "odds": -210,
       "tier": "Elite",
       "notes": ""
     },
