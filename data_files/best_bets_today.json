@@ -1,7 +1,7 @@
 {
   "meta": {
     "sport": "Boxing",
-    "generated_at": "2026-11-30T20:50:29.812217+00:00",
+    "generated_at": "2026-12-02T05:24:31.384837+00:00",
     "model_version": "1.0.0",
     "season": "2026"
   },
@@ -13,8 +13,8 @@
       "bet_type": "moneyline",
       "pick": "Francis Waitai",
       "confidence": 0.5,
-      "edge": 0.3484,
-      "odds": 560,
+      "edge": 0.3823,
+      "odds": 750,
       "tier": "Elite",
       "notes": ""
     },
@@ -37,9 +37,9 @@
       "bet_type": "moneyline",
       "pick": "Jesse Hart",
       "confidence": 0.5,
-      "edge": 0.0391,
-      "odds": 117,
-      "tier": "Strong",
+      "edge": 0.0689,
+      "odds": 132,
+      "tier": "Elite",
       "notes": ""
     },
     {
@@ -49,8 +49,8 @@
       "bet_type": "moneyline",
       "pick": "Conah Walker",
       "confidence": 0.5,
-      "edge": 0.1403,
-      "odds": 178,
+      "edge": 0.1255,
+      "odds": 167,
       "tier": "Elite",
       "notes": ""
     },
@@ -61,8 +61,32 @@
       "bet_type": "moneyline",
       "pick": "Tori-Ellis Willetts",
       "confidence": 0.5,
-      "edge": 0.4097,
-      "odds": 1008,
+      "edge": 0.4,
+      "odds": 900,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-05",
+      "game": "Adam Maca vs Alejandro Morales Chazaro",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Alejandro Morales Chazaro",
+      "confidence": 0.5,
+      "edge": 0.4523,
+      "odds": 2000,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-05",
+      "game": "Louie Ward vs James Francis",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "James Francis",
+      "confidence": 0.5,
+      "edge": 0.4091,
+      "odds": 1000,
       "tier": "Elite",
       "notes": ""
     },
@@ -97,8 +121,92 @@
       "bet_type": "moneyline",
       "pick": "Brian Mendoza",
       "confidence": 0.877,
-      "edge": 0.7577,
-      "odds": 738,
+      "edge": 0.7659,
+      "odds": 800,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-06",
+      "game": "Joshua James Pagan vs Orlando Gonzalez",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Joshua James Pagan",
+      "confidence": 0.9658,
+      "edge": 0.1197,
+      "odds": -550,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-10",
+      "game": "Jeamie Tshikeva vs Justis Huni",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Justis Huni",
+      "confidence": 0.9859,
+      "edge": 0.0859,
+      "odds": -900,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-10",
+      "game": "Ioan Croft vs Dmitri Protkunas",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Dmitri Protkunas",
+      "confidence": 0.5,
+      "edge": 0.4523,
+      "odds": 2000,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-10",
+      "game": "Garan Croft vs Harley Collison",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Harley Collison",
+      "confidence": 0.5,
+      "edge": 0.4523,
+      "odds": 2000,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-10",
+      "game": "Sam Gilley vs Brad Pauls",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Brad Pauls",
+      "confidence": 0.5,
+      "edge": 0.1363,
+      "odds": 175,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-11",
+      "game": "Joe Cordina vs Mauricio Lara",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Joe Cordina",
+      "confidence": 0.8892,
+      "edge": 0.149,
+      "odds": -285,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-11",
+      "game": "Mikie Tallon vs Sean Bruce",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Sean Bruce",
+      "confidence": 0.5,
+      "edge": 0.4523,
+      "odds": 2000,
       "tier": "Elite",
       "notes": ""
     },
@@ -109,8 +217,8 @@
       "bet_type": "moneyline",
       "pick": "Tyson Fury",
       "confidence": 0.8417,
-      "edge": 0.1865,
-      "odds": -190,
+      "edge": 0.2053,
+      "odds": -175,
       "tier": "Elite",
       "notes": ""
     },
@@ -127,6 +235,30 @@
       "notes": ""
     },
     {
+      "game_date": "2026-12-12",
+      "game": "Ishmael Davis vs Junaid Bostan",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Junaid Bostan",
+      "confidence": 0.5,
+      "edge": 0.0744,
+      "odds": 135,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-12",
+      "game": "Joshua Padley vs Moussa Gholam",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Joshua Padley",
+      "confidence": 0.5,
+      "edge": 0.1587,
+      "odds": 193,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
       "game_date": "2026-12-13",
       "game": "Erislandy Lara vs Tim Tszyu",
       "game_time": "",
@@ -135,6 +267,18 @@
       "confidence": 0.9856,
       "edge": 0.4203,
       "odds": -130,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-13",
+      "game": "Jermell Charlo vs Brock Jarvis",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Brock Jarvis",
+      "confidence": 0.1664,
+      "edge": 0.0755,
+      "odds": 1000,
       "tier": "Elite",
       "notes": ""
     }
