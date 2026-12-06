@@ -1,179 +1,11 @@
 {
   "meta": {
     "sport": "Boxing",
-    "generated_at": "2026-12-05T16:49:21.877236+00:00",
+    "generated_at": "2026-12-06T16:49:52.963081+00:00",
     "model_version": "1.0.0",
     "season": "2026"
   },
   "bets": [
-    {
-      "game_date": "2026-12-05",
-      "game": "Conah Walker vs Alexis Rocha",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Conah Walker",
-      "confidence": 0.5,
-      "edge": 0.1645,
-      "odds": 198,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-12-05",
-      "game": "Tiah Mai Ayton vs Tori-Ellis Willetts",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Tori-Ellis Willetts",
-      "confidence": 0.5,
-      "edge": 0.3947,
-      "odds": 850,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-12-05",
-      "game": "Adam Maca vs Alejandro Morales Chazaro",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Alejandro Morales Chazaro",
-      "confidence": 0.5,
-      "edge": 0.45,
-      "odds": 1900,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-12-05",
-      "game": "Louie Ward vs James Francis",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "James Francis",
-      "confidence": 0.5,
-      "edge": 0.3846,
-      "odds": 767,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-12-05",
-      "game": "Luis Nunez vs Toshiki Shimomachi",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Toshiki Shimomachi",
-      "confidence": 0.5,
-      "edge": 0.2222,
-      "odds": 260,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-12-05",
-      "game": "Connor Mitchell vs Fernando Morillo",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Fernando Morillo",
-      "confidence": 0.5,
-      "edge": 0.4473,
-      "odds": 1800,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-12-05",
-      "game": "Harley Burrows vs Giulio Fiorillo",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Giulio Fiorillo",
-      "confidence": 0.5,
-      "edge": 0.4411,
-      "odds": 1600,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-12-05",
-      "game": "William Crolla vs Billy Stanbury",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Billy Stanbury",
-      "confidence": 0.5,
-      "edge": 0.0454,
-      "odds": 120,
-      "tier": "Strong",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-12-06",
-      "game": "Nikita Tszyu vs Roberto Valenzuela Jr",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Roberto Valenzuela Jr",
-      "confidence": 0.5,
-      "edge": 0.3,
-      "odds": 400,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-12-06",
-      "game": "Emiliano Vargas vs Omar Juarez",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Omar Juarez",
-      "confidence": 0.5793,
-      "edge": 0.4254,
-      "odds": 550,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-12-06",
-      "game": "Vergil Ortiz Jr vs Brian Mendoza",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Brian Mendoza",
-      "confidence": 0.877,
-      "edge": 0.7706,
-      "odds": 840,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-12-06",
-      "game": "Joshua James Pagan vs Orlando Gonzalez",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Joshua James Pagan",
-      "confidence": 0.9658,
-      "edge": 0.0567,
-      "odds": -1000,
-      "tier": "Strong",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-12-06",
-      "game": "Marco Romero vs Cruse Stewart",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Cruse Stewart",
-      "confidence": 0.5,
-      "edge": 0.4166,
-      "odds": 1100,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-12-06",
-      "game": "Litzy Adilene Vazquez Ochoa vs Stephanie Pineiro Aquino",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Litzy Adilene Vazquez Ochoa",
-      "confidence": 0.5,
-      "edge": 0.3218,
-      "odds": 461,
-      "tier": "Elite",
-      "notes": ""
-    },
     {
       "game_date": "2026-12-06",
       "game": "James Osborne vs George Crotty",
@@ -181,20 +13,8 @@
       "bet_type": "moneyline",
       "pick": "James Osborne",
       "confidence": 0.5,
-      "edge": 0.17,
-      "odds": 203,
-      "tier": "Elite",
-      "notes": ""
-    },
-    {
-      "game_date": "2026-12-06",
-      "game": "Elijah Garcia vs Thomas O'Toole",
-      "game_time": "",
-      "bet_type": "moneyline",
-      "pick": "Thomas O'Toole",
-      "confidence": 0.5,
-      "edge": 0.1894,
-      "odds": 222,
+      "edge": 0.1184,
+      "odds": 162,
       "tier": "Elite",
       "notes": ""
     },
@@ -205,8 +25,20 @@
       "bet_type": "moneyline",
       "pick": "Lauryne Brankaer",
       "confidence": 0.5,
-      "edge": 0.3461,
-      "odds": 550,
+      "edge": 0.3571,
+      "odds": 600,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-06",
+      "game": "Liam Dillon vs Dean Gardner",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Dean Gardner",
+      "confidence": 0.9649,
+      "edge": 0.5959,
+      "odds": 171,
       "tier": "Elite",
       "notes": ""
     },
@@ -415,6 +247,18 @@
       "notes": ""
     },
     {
+      "game_date": "2026-12-12",
+      "game": "Brandon Mejia Mosqueda vs Can Xu",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Can Xu",
+      "confidence": 0.5,
+      "edge": 0.3054,
+      "odds": 414,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
       "game_date": "2026-12-13",
       "game": "Erislandy Lara vs Tim Tszyu",
       "game_time": "",
@@ -451,6 +295,18 @@
       "notes": ""
     },
     {
+      "game_date": "2026-12-13",
+      "game": "Luis Alberto Lopez vs Daniel Garcia",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Daniel Garcia",
+      "confidence": 0.5,
+      "edge": 0.2826,
+      "odds": 360,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
       "game_date": "2026-12-19",
       "game": "Anthony Cacace vs Nick Ball",
       "game_time": "",
@@ -471,6 +327,18 @@
       "confidence": 0.5,
       "edge": 0.3,
       "odds": 400,
+      "tier": "Elite",
+      "notes": ""
+    },
+    {
+      "game_date": "2026-12-20",
+      "game": "Brian Norman Jr vs Abel Ramos",
+      "game_time": "",
+      "bet_type": "moneyline",
+      "pick": "Abel Ramos",
+      "confidence": 0.5945,
+      "edge": 0.404,
+      "odds": 425,
       "tier": "Elite",
       "notes": ""
     }
