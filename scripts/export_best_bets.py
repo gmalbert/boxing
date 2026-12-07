@@ -1,15 +1,16 @@
 """
 Export daily best bets for the Sports Picks Grid aggregator.
 
-Queries the KnockOutIQ SQLite database for upcoming fights, runs the
-logistic model (or an Elo heuristic fallback), compares against the
-latest DraftKings odds snapshot, and writes data_files/best_bets_today.json.
+Publishes only explicitly validated model signals. Raw odds stay in SQLite
+and on the odds board, including bouts withheld from the picks feed.
 """
 from __future__ import annotations
 
 import json
 import math
 import sys
+import tempfile
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -21,7 +22,7 @@ from sqlalchemy import desc
 from sqlalchemy.orm import Session
 
 try:
-    from data.db import Base, Fight, Fighter, OddsSnapshot, ModelPrediction
+    from data.db import Fight, Fighter, OddsSnapshot, ModelPrediction
     from config import DB_URL
     from sqlalchemy import create_engine
     from sqlalchemy.orm import sessionmaker
@@ -35,6 +36,10 @@ except Exception as e:
 OUT_PATH = ROOT / "data_files" / "best_bets_today.json"
 LOOKAHEAD_DAYS = 14   # fights can be announced further ahead
 MIN_EDGE = 0.03       # 3% minimum edge
+# Neither v1 model qualifies: historical features include present-day Fighter
+# stats/Elo and the previous evaluation does not establish point-in-time validity.
+# Only set this to a new version after time-ordered, bout-level evaluation.
+APPROVED_MODEL_VERSION: str | None = None
 
 
 def _american_to_prob(odds: int) -> float:
@@ -47,20 +52,6 @@ def _american_to_prob(odds: int) -> float:
         return abs(odds) / (abs(odds) + 100.0)
 
 
-def _prob_to_american(prob: float) -> int:
-    """Convert win probability to approximate American odds."""
-    prob = max(0.01, min(0.99, prob))
-    if prob >= 0.5:
-        return -round(prob / (1 - prob) * 100)
-    else:
-        return round((1 - prob) / prob * 100)
-
-
-def _elo_win_prob(elo_a: float, elo_b: float) -> float:
-    """Standard Elo expected score for fighter A."""
-    return 1.0 / (1.0 + 10.0 ** ((elo_b - elo_a) / 400.0))
-
-
 def _tier(edge: float) -> str:
     if edge >= 0.06:
         return "Elite"
@@ -71,40 +62,83 @@ def _tier(edge: float) -> str:
     return "Standard"
 
 
-def get_bets(session: Session) -> list[dict]:
-    today = date.today()
+def fighter_coverage(session: Session, fighter, before: date) -> dict:
+    """Count only known results from before the bout, not career totals."""
+    prior = session.query(Fight).filter(
+        (Fight.fighter_a_id == fighter.id) | (Fight.fighter_b_id == fighter.id),
+        Fight.is_upcoming.is_(False),
+        Fight.fight_date < before,
+        Fight.result.in_(("A", "B")),
+    ).count()
+    return {
+        "prior_results": prior,
+        "missing": [field for field in ("birth_date", "height_cm", "reach_cm", "stance")
+                    if not getattr(fighter, field, None)],
+    }
+
+
+def get_bets(
+    session: Session, *, today: date | None = None,
+    approved_model: str | None = APPROVED_MODEL_VERSION,
+    audit: list[dict] | None = None,
+) -> list[dict]:
+    today = today or datetime.now(timezone.utc).date()
     cutoff = today + timedelta(days=LOOKAHEAD_DAYS)
     bets: list[dict] = []
+    audit = audit if audit is not None else []
 
     fights = (
         session.query(Fight)
         .filter(Fight.is_upcoming == True)
         .filter(Fight.fight_date >= today)
         .filter(Fight.fight_date <= cutoff)
+        .order_by(Fight.fight_date, Fight.id)
         .all()
     )
 
     for fight in fights:
         fa: Fighter | None = session.get(Fighter, fight.fighter_a_id)
         fb: Fighter | None = session.get(Fighter, fight.fighter_b_id)
+        entry = {"fight_id": fight.id, "date": fight.fight_date.isoformat()}
+        audit.append(entry)
         if not fa or not fb:
+            entry["status"] = "missing_fighter"
             continue
 
-        # Try model prediction first (most recent)
-        pred = (
+        entry["fighters"] = [fa.name, fb.name]
+        entry["coverage"] = [fighter_coverage(session, f, fight.fight_date) for f in (fa, fb)]
+        predictions = (
             session.query(ModelPrediction)
             .filter(ModelPrediction.fight_id == fight.id)
-            .order_by(desc(ModelPrediction.predicted_at))
-            .first()
+            .order_by(desc(ModelPrediction.predicted_at), desc(ModelPrediction.id))
+            .all()
         )
+        by_model = {}
+        for prediction in predictions:
+            by_model.setdefault(prediction.model_version, prediction)
+        entry["models"] = {
+            name: row.fighter_a_win_prob for name, row in by_model.items()
+            if row.fighter_a_win_prob is not None and math.isfinite(row.fighter_a_win_prob)
+        }
 
-        if pred and pred.fighter_a_win_prob is not None:
-            model_prob_a = float(pred.fighter_a_win_prob)
-        else:
-            # Fall back to Elo heuristic
-            elo_a = fa.elo_rating or 1500.0
-            elo_b = fb.elo_rating or 1500.0
-            model_prob_a = _elo_win_prob(elo_a, elo_b)
+        if any(item["prior_results"] == 0 for item in entry["coverage"]):
+            entry["status"] = "missing_prior_results"
+            continue
+        if not approved_model:
+            entry["status"] = "no_validated_model"
+            continue
+        pred = by_model.get(approved_model)
+        if (pred is None or pred.fighter_a_name != fa.name or pred.fighter_b_name != fb.name):
+            entry["status"] = "missing_approved_prediction"
+            continue
+        probability = pred.fighter_a_win_prob
+        if probability is None or not math.isfinite(probability) or not 0 < probability < 1:
+            entry["status"] = "invalid_probability"
+            continue
+        if round(probability, 4) == 0.5:
+            entry["status"] = "neutral_prediction"
+            continue
+        model_prob_a = float(probability)
 
         # Latest odds snapshot for fighter A
         snap_a = (
@@ -150,7 +184,8 @@ def get_bets(session: Session) -> list[dict]:
             edge = round(edge_b, 4)
             odds = snap_b.american_odds if snap_b else None
         else:
-            continue  # No edge on either side
+            entry["status"] = "no_qualifying_edge"
+            continue
 
         game_date = fight.fight_date.isoformat() if fight.fight_date else date.today().isoformat()
         game_str = f"{fa.name} vs {fb.name}"
@@ -158,6 +193,7 @@ def get_bets(session: Session) -> list[dict]:
         weight_class = fight.weight_class or ""
         notes_parts = [p for p in [event_name, weight_class] if p]
 
+        entry["status"] = "exported"
         bets.append({
             "game_date":  game_date,
             "game":       game_str,
@@ -169,46 +205,57 @@ def get_bets(session: Session) -> list[dict]:
             "odds":       odds,
             "tier":       _tier(edge),
             "notes":      " | ".join(notes_parts),
+            "model_version": pred.model_version,
         })
 
     return bets
 
 
 def main() -> None:
+    audit: list[dict] = []
+    bets: list[dict] = []
+    if DB_AVAILABLE:
+        with SessionLocal() as session:
+            bets = get_bets(session, audit=audit)
+    counts = Counter(row["status"] for row in audit)
+    for row in audit:
+        print("[boxing audit]", json.dumps(row, ensure_ascii=True, sort_keys=True))
+    now = datetime.now(timezone.utc)
+    status = "ok" if bets else "no_picks"
+    if not APPROVED_MODEL_VERSION:
+        status = "release_hold"
     if not DB_AVAILABLE:
-        print("[boxing export] DB not available — writing empty output")
-        bets: list[dict] = []
-    else:
-        # Safety check: refuse to generate picks when no trained model exists.
-        # Without a trained model both precache_predictions.py and the Elo
-        # fallback below produce ~0.50 win probabilities, creating artificially
-        # inflated edges on every heavy underdog.
-        lr_pkl  = ROOT / "data_files" / "models" / "logistic_model.pkl"
-        xgb_pkl = ROOT / "data_files" / "models" / "xgboost_model.pkl"
-        if not lr_pkl.exists() and not xgb_pkl.exists():
-            print(
-                "[boxing export] WARNING: No trained models found at data_files/models/. "
-                "Run `python scripts/train_models.py` first. "
-                "Writing empty output to avoid publishing fake edges."
-            )
-            bets = []
-        else:
-            with SessionLocal() as session:
-                bets = get_bets(session)
-
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        status = "pipeline_failed"
     payload = {
         "meta": {
-            "sport":         "Boxing",
-            "generated_at":  datetime.now(timezone.utc).isoformat(),
-            "model_version": "1.0.0",
-            "season":        str(datetime.now(timezone.utc).year),
+            "sport": "Boxing",
+            "generated_at": now.isoformat(),
+            "model_version": APPROVED_MODEL_VERSION,
+            "season": str(now.year),
+            "status": status,
+            "lookahead_days": LOOKAHEAD_DAYS,
+            "notes": ("Public picks are paused until a model passes point-in-time validation."
+                      if status == "release_hold" else ""),
+            "audit": dict(counts),
         },
         "bets": bets,
     }
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
-    print(f"[boxing export] Wrote {len(bets)} bets -> {OUT_PATH}")
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=OUT_PATH.parent, delete=False
+    ) as f:
+        temporary = Path(f.name)
+        try:
+            json.dump(payload, f, indent=2, allow_nan=False)
+        except Exception:
+            f.close()
+            temporary.unlink()
+            raise
+    try:
+        temporary.replace(OUT_PATH)
+    finally:
+        temporary.unlink(missing_ok=True)
+    print(f"[boxing export] Wrote {len(bets)} bets -> {OUT_PATH} ({dict(counts)})")
 
 
 if __name__ == "__main__":

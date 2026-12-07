@@ -42,14 +42,18 @@ def precache_predictions() -> None:
             print("[precache] Nothing to do — no upcoming fights in DB.")
             return
 
-        # Remove stale upcoming predictions before rewriting
+        # Load each artifact once. The predict helpers fall back to heuristics
+        # without an artifact; never store that output under a model's name.
+        lr_model = lm.load()
+        xgb_bundle = xgb.load() if xgb._XGB_AVAILABLE else None
+
+        # Replace stale rows atomically with the new cached results.
         fight_ids = [f.id for f in fights]
         (
             session.query(ModelPrediction)
             .filter(ModelPrediction.fight_id.in_(fight_ids))
             .delete(synchronize_session=False)
         )
-        session.commit()
 
         count = 0
         for fight in fights:
@@ -67,38 +71,30 @@ def precache_predictions() -> None:
             features = _build_features_full(fa, fb, fight.fight_date, session,
                 title_fight=fight.title_fight, weight_class=fight.weight_class)
 
-            lr_prob = lm.predict_proba(features)
-            xgb_prob, confidence = xgb.predict_proba(features)
-
             now = datetime.now(timezone.utc)
+            predictions = []
+            if lr_model is not None:
+                predictions.append(("logistic_v1", lm.predict_proba(features, model=lr_model), 0.5))
+            if xgb_bundle is not None:
+                probability, confidence = xgb.predict_proba(features, bundle=xgb_bundle)
+                predictions.append(("xgboost_v1", probability, confidence))
 
-            session.add(ModelPrediction(
-                fight_id=fight.id,
-                model_version="logistic_v1",
-                fighter_a_name=fa.name,
-                fighter_b_name=fb.name,
-                fighter_a_win_prob=lr_prob,
-                confidence=0.5,
-                predicted_at=now,
-            ))
-            session.add(ModelPrediction(
-                fight_id=fight.id,
-                model_version="xgboost_v1",
-                fighter_a_name=fa.name,
-                fighter_b_name=fb.name,
-                fighter_a_win_prob=xgb_prob,
-                confidence=confidence,
-                predicted_at=now,
-            ))
-
-            print(
-                f"  [OK] {fa.name} vs {fb.name} -- "
-                f"LR={lr_prob:.3f}  XGB={xgb_prob:.3f}  conf={confidence:.2f}"
-            )
-            count += 1
+            for version, probability, confidence in predictions:
+                session.add(ModelPrediction(
+                    fight_id=fight.id,
+                    model_version=version,
+                    fighter_a_name=fa.name,
+                    fighter_b_name=fb.name,
+                    fighter_a_win_prob=probability,
+                    confidence=confidence,
+                    predicted_at=now,
+                ))
+                count += 1
+            details = "  ".join(f"{version}={probability:.6f}" for version, probability, _ in predictions)
+            print(f"  [precache] {fa.name} vs {fb.name} -- {details or 'no trained artifact'}")
 
         session.commit()
-        print(f"[precache] Done -- {count * 2} prediction rows written")
+        print(f"[precache] Done -- {count} prediction rows written")
 
     finally:
         session.close()
