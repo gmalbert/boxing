@@ -216,3 +216,27 @@ See [`site-features.md`](./site-features.md) for full UI/UX breakdown.
 3. **Bet tracker with CLV** — Know if your process is working, not just results
 4. **Alert system** — Notify you within minutes when a high-edge bet appears
 5. **Fighter comparison tool** — Deep dive any matchup with all metrics side-by-side
+
+## Public pick export hold
+
+The public picks feed does not publish either v1 model. Their training
+features include current career records and Elo even for historical bouts.
+This makes the old holdout metrics unsuitable for model promotion. It also
+does not solve poor coverage: all 17 exact-50% picks in the December 6, 2026
+export had no prior decisive result on file for either fighter. The model
+rows shared timestamps, so choosing the latest row without a model filter
+was ambiguous. The cached XGBoost value was identical across all 17 as well.
+
+The export logs both fighters' prior result counts, missing profile fields,
+cached model probabilities and a publication decision for each eligible
+date-window bout. It emits an explicit `release_hold` with no picks until
+an approved model version is configured. The odds database and odds board
+are unchanged. When a version is approved, the exporter requires pre-bout
+history on both sides, selects that model deterministically, and rejects
+neutral and invalid probabilities without falling back to Elo.
+
+Before approving a model, rebuild training inputs using only information known
+before each fight; keep mirrored examples and same-date groups out of opposite
+sides of evaluation splits. Use a chronological holdout, compare calibration
+and performance against simple baselines, and inspect results separately for
+poorly covered bouts. An artifact existing on disk is not approval.
