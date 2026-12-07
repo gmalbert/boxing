@@ -101,3 +101,21 @@ KnockOutIQ is an analytical tool for research purposes. All model outputs, edge 
 - ✅ GitHub Actions for automated daily/weekly refresh
 - 🔄 Model training (requires more historical fight-stat data)
 - 🔄 Pinnacle sharp-line integration (OddsPapi endpoint TBD)
+
+### Verified fighter aliases and results
+
+Daily, weekly and full refreshes apply `data/verified_boxing.py` before live odds.
+For a verified alternate name, cite a primary source and point the alias to the
+existing fighter's stable external ID. Do not add fuzzy matches. Reconciliation
+moves odds-only placeholders, retains fight IDs and price history, and rejects
+conflicts instead of guessing. It drops cached predictions for the relinked bouts.
+
+Reviewed results are an incremental backfill, not complete careers. Keep a primary
+source URL for each result; do not estimate career totals from this list. To apply
+just the reviewed changes to a local database without contacting the odds service:
+
+```sh
+python scripts/fetch_historical_data.py verified-history
+```
+
+The public picks release hold is independent of this import.
