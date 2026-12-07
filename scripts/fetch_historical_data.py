@@ -11,6 +11,7 @@ Usage:
     python scripts/fetch_historical_data.py backfill   # full seed + live data
     python scripts/fetch_historical_data.py daily      # odds refresh only
     python scripts/fetch_historical_data.py weekly     # odds + Elo recalc
+    python scripts/fetch_historical_data.py verified-history  # reviewed local data only
 """
 
 from __future__ import annotations
@@ -25,12 +26,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import requests
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from config import ODDS_API_KEY
 from data.db import (
     Fighter, Fight, OddsSnapshot, EloHistory,
     get_engine, get_session,
+)
+from data.verified_boxing import (
+    canonical_outcome, import_results, reconcile_aliases, verified_fighter,
 )
 from models.elo import EloSystem
 
@@ -263,7 +268,11 @@ def _is_upcoming(fight_date) -> bool:
 # ─── Upsert Helpers ───────────────────────────────────────────────────────────
 
 def _get_or_create_fighter(session: Session, name: str) -> Fighter:
-    fighter = session.query(Fighter).filter(Fighter.name.ilike(name)).first()
+    fighter = verified_fighter(session, name)
+    if fighter is not None:
+        return fighter
+    # Equality, not SQL LIKE: a feed name containing "_" is not a wildcard.
+    fighter = session.query(Fighter).filter(func.lower(Fighter.name) == name.lower()).first()
     if fighter is None:
         ext_id = f"seed_{_slug(name)}"
         fighter = Fighter(name=name, external_id=ext_id, elo_rating=1500.0)
@@ -411,6 +420,10 @@ def fetch_upcoming_fights(session: Session) -> None:
         fa = _get_or_create_fighter(session, home)
         fb = _get_or_create_fighter(session, away)
 
+        if fa.id == fb.id:
+            log.warning("Ignoring same-fighter event %s: %s / %s", event_id, home, away)
+            continue
+
         # Avoid duplicate fight entries for same pair + date
         existing = (
             session.query(Fight)
@@ -421,11 +434,17 @@ def fetch_upcoming_fights(session: Session) -> None:
             )
             .first()
         )
+        if existing and existing.result is not None:
+            log.warning("Ignoring odds event %s for a finalized bout", event_id)
+            continue
         if existing:
             fight = existing
             fight.external_id = ext_id  # update id so snapshots link correctly
         else:
             fight = session.query(Fight).filter_by(external_id=ext_id).first()
+            if fight is not None and fight.result is not None:
+                log.warning("Ignoring odds event %s for a finalized bout", event_id)
+                continue
             if fight is None:
                 fight = Fight(external_id=ext_id)
                 session.add(fight)
@@ -446,7 +465,7 @@ def fetch_upcoming_fights(session: Session) -> None:
                     snap = OddsSnapshot(
                         fight_id=fight.id,
                         external_fight_id=event_id,
-                        fighter_name=outcome.get("name"),
+                        fighter_name=canonical_outcome(outcome.get("name"), (fa, fb)) or outcome.get("name"),
                         bookmaker=bookmaker,
                         american_odds=_safe_int(outcome.get("price")),
                     )
@@ -530,6 +549,19 @@ def recalculate_elo(session: Session) -> None:
 
 # ─── Entry Points ─────────────────────────────────────────────────────────────
 
+def apply_verified_history(session: Session) -> tuple[int, int]:
+    """Apply reviewed data in one transaction, before ingesting live odds."""
+    try:
+        repaired = reconcile_aliases(session)
+        added = import_results(session, _get_or_create_fighter)
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+    log.info("Verified boxing data: %d aliases reconciled, %d results applied", repaired, added)
+    return repaired, added
+
+
 def backfill_all() -> None:
     """Full backfill: seed historical data + live upcoming + Elo."""
     session = get_session()
@@ -537,6 +569,7 @@ def backfill_all() -> None:
         log.info("=== KnockOutIQ Backfill ===")
         n = seed_historical_data(session)
         log.info(f"Historical seed complete: {n} fights.")
+        apply_verified_history(session)
         fetch_upcoming_fights(session)
         recalculate_elo(session)
         log.info("✅ Backfill complete.")
@@ -548,6 +581,7 @@ def daily_update() -> None:
     """Daily: refresh odds and upcoming fight list."""
     session = get_session()
     try:
+        apply_verified_history(session)
         fetch_upcoming_fights(session)
         log.info("✅ Daily update complete.")
     finally:
@@ -558,6 +592,7 @@ def weekly_update() -> None:
     """Weekly: refresh odds, upcoming fights, and recalculate Elo."""
     session = get_session()
     try:
+        apply_verified_history(session)
         fetch_upcoming_fights(session)
         recalculate_elo(session)
         log.info("✅ Weekly update complete.")
@@ -571,10 +606,13 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "backfill"
     if cmd == "backfill":
         backfill_all()
+    elif cmd == "verified-history":
+        with get_session() as session:
+            apply_verified_history(session)
     elif cmd == "daily":
         daily_update()
     elif cmd == "weekly":
         weekly_update()
     else:
-        print(f"Unknown command: {cmd!r}. Use: backfill | daily | weekly")
+        print(f"Unknown command: {cmd!r}. Use: backfill | daily | weekly | verified-history")
         sys.exit(1)
