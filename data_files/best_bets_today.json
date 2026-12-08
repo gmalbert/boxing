@@ -1,7 +1,7 @@
 {
   "meta": {
     "sport": "Boxing",
-    "generated_at": "2026-12-07T21:25:37.878590+00:00",
+    "generated_at": "2026-12-08T20:01:53.077136+00:00",
     "model_version": null,
     "season": "2026",
     "status": "release_hold",
@@ -9,7 +9,7 @@
     "notes": "Public picks are paused until a model passes point-in-time validation.",
     "audit": {
       "no_validated_model": 7,
-      "missing_prior_results": 26
+      "missing_prior_results": 29
     }
   },
   "bets": []
