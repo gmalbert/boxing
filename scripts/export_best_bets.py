@@ -236,6 +236,9 @@ def main() -> None:
             "lookahead_days": LOOKAHEAD_DAYS,
             "notes": ("Public picks are paused until a model passes point-in-time validation."
                       if status == "release_hold" else ""),
+            # Global release blockers are independent of the per-fight audit.
+            # A bout missing history does not imply that a model was approved.
+            "release_blockers": [] if APPROVED_MODEL_VERSION else ["no_validated_model"],
             "audit": dict(counts),
         },
         "bets": bets,
