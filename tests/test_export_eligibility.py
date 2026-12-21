@@ -1,3 +1,4 @@
+import json
 from datetime import date, datetime
 
 import pytest
@@ -95,3 +96,29 @@ def test_never_falls_back_to_another_model_or_elo(board):
     audit = []
     assert get_bets(s, today=DAY, approved_model="missing_v2", audit=audit) == []
     assert audit[0]["status"] == "missing_approved_prediction"
+
+
+def test_export_reports_release_hold_independently_of_missing_history(board, monkeypatch, tmp_path):
+    from contextlib import nullcontext
+    from scripts import export_best_bets as exporter
+
+    class FixedDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 7, 12, tzinfo=tz)
+
+    s, a, b, fight = board
+    prediction(s, fight, "xgboost_v1", 0.80)
+    output = tmp_path / "best_bets_today.json"
+    monkeypatch.setattr(exporter, "datetime", FixedDatetime)
+    monkeypatch.setattr(exporter, "SessionLocal", lambda: nullcontext(s))
+    monkeypatch.setattr(exporter, "OUT_PATH", output)
+
+    exporter.main()
+
+    payload = json.loads(output.read_text())
+    assert payload["meta"]["status"] == "release_hold"
+    assert payload["meta"]["model_version"] is None
+    assert payload["meta"]["release_blockers"] == ["no_validated_model"]
+    assert payload["meta"]["audit"] == {"missing_prior_results": 1}
+    assert payload["bets"] == []
